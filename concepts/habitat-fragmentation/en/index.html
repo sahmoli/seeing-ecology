@@ -327,6 +327,14 @@ h1 {
   cursor: pointer;
   height: 6px;
 }
+@media (max-width: 380px) {
+  .hs-group { flex-wrap: wrap; }
+  .hs-group label, .hs-group input[type="range"] { flex-basis: 100%; }
+  .hs-group label { white-space: normal; }
+}
+svg [font-family="JL Plex Mono, monospace"] {
+  font-family: "JL Plex Mono", "WK", monospace;
+}
 .hs-chips {
   display: inline-flex;
   flex-wrap: wrap;
@@ -1178,9 +1186,9 @@ html.is-qa *, html.is-qa *::before, html.is-qa *::after {
         <input type="range" id="sl-edge" min="0.05" max="0.50" step="0.05" value="0.50" aria-label="Edge penetration depth in kilometres">
       </div>
       <div class="hs-chips" role="group" aria-label="Subdivision count at fixed 36 square kilometres">
-        <button type="button" class="hs-chip" data-n="1">36 km² · 1 patch</button>
-        <button type="button" class="hs-chip active" data-n="9">36 km² · 9 patches</button>
-        <button type="button" class="hs-chip" data-n="36">36 km² · 36 patches (0 core)</button>
+        <button type="button" class="hs-chip" data-n="1" aria-pressed="false">36 km² · 1 patch</button>
+        <button type="button" class="hs-chip active" data-n="9" aria-pressed="true">36 km² · 9 patches</button>
+        <button type="button" class="hs-chip" data-n="36" aria-pressed="false">36 km² · 36 patches</button>
       </div>
     </div>
     <p class="hero-note">Plays the three-act geometric comparison once on load and settles at the constant-area (<span class="mono">H = 36 km²</span>, <span class="mono">N = 9</span>) frame; drag edge depth <span class="mono">e</span> (Amazonian BDFFP edge effects typically penetrate <span class="mono">0.01–0.30 km</span>, <a href="https://doi.org/10.1016/j.biocon.2010.09.021" target="_blank" rel="noopener">Laurance <em>et al.</em> 2011</a>) or switch patch count to inspect exact core shrinkage.</p>
@@ -1666,7 +1674,10 @@ html.is-qa *, html.is-qa *::before, html.is-qa *::after {
     });
     nChips.forEach(c => {
       const nVal = c.getAttribute('data-n');
-      c.classList.toggle('active', (key === 'intact' && nVal === '1') || (key === 'perse' && nVal === '9') || (key === 'perse36' && nVal === '36'));
+      const on = (key === 'intact' && nVal === '1') ||
+        (key === 'perse' && nVal === '9') || (key === 'perse36' && nVal === '36');
+      c.classList.toggle('active', on);
+      c.setAttribute('aria-pressed', String(on));
     });
     if (replayBtn) {
       replayBtn.textContent = playing

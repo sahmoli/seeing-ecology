@@ -327,6 +327,14 @@ h1 {
   cursor: pointer;
   height: 6px;
 }
+@media (max-width: 380px) {
+  .hs-group { flex-wrap: wrap; }
+  .hs-group label, .hs-group input[type="range"] { flex-basis: 100%; }
+  .hs-group label { white-space: normal; }
+}
+svg [font-family="JL Plex Mono, monospace"] {
+  font-family: "JL Plex Mono", "WK", monospace;
+}
 .hs-chips {
   display: inline-flex;
   flex-wrap: wrap;
@@ -1178,9 +1186,9 @@ html.is-qa *, html.is-qa *::before, html.is-qa *::after {
         <input type="range" id="sl-edge" min="0.05" max="0.50" step="0.05" value="0.50" aria-label="边缘效应穿透深度（公里）">
       </div>
       <div class="hs-chips" role="group" aria-label="锁定 36 平方公里下的切分斑块数">
-        <button type="button" class="hs-chip" data-n="1">36 km² · 1 整块</button>
-        <button type="button" class="hs-chip active" data-n="9">36 km² · 切 9 块</button>
-        <button type="button" class="hs-chip" data-n="36">36 km² · 切 36 块（核心归零）</button>
+        <button type="button" class="hs-chip" data-n="1" aria-pressed="false">36 km² · 1 整块</button>
+        <button type="button" class="hs-chip active" data-n="9" aria-pressed="true">36 km² · 切 9 块</button>
+        <button type="button" class="hs-chip" data-n="36" aria-pressed="false">36 km² · 切 36 块</button>
       </div>
     </div>
     <p class="hero-note">打开页面自动推演三幕几何对照并停驻在“锁定 <span class="mono">H = 36 km²</span> 切 9 块”总结帧；可拖动滑块调节边缘深度 <span class="mono">e</span>（中亚马逊雨林实测常见边缘效应穿透约 <span class="mono">0.01–0.30 km</span>，<a href="https://doi.org/10.1016/j.biocon.2010.09.021" target="_blank" rel="noopener">Laurance <em>et al.</em> 2011</a>）或切换切分块数，直观看到核心区几何收缩如何随物种边缘敏感度而变。</p>
@@ -1218,7 +1226,7 @@ html.is-qa *, html.is-qa *::before, html.is-qa *::after {
   <rect x="95" y="34" width="236" height="22" rx="3" fill="#E6C5BA"/>
   <rect x="95" y="34" width="50" height="22" fill="#94501F"/>
   <text x="404" y="50" font-family="JL Plex Mono, monospace" font-size="13.6" fill="#94501F">下降 13% – 75%</text>
-  <text x="14" y="74" font-size="13.3" fill="#7A6A5C">萨凡纳河廊道斑块植物年定殖率高 5%、灭绝率低 2%，18 年累积种数高 14%（Damschen 2019）</text>
+  <text x="14" y="74" font-size="13.3" fill="#7A6A5C">萨凡纳河廊道植物：年定殖率 +5%、年灭绝率 −2%、18 年累积种数 +14%（Damschen 2019）</text>
 
   <line x1="14" y1="90" x2="566" y2="90" stroke="#E5DDD0" stroke-width="1"/>
 
@@ -1666,7 +1674,10 @@ html.is-qa *, html.is-qa *::before, html.is-qa *::after {
     });
     nChips.forEach(c => {
       const nVal = c.getAttribute('data-n');
-      c.classList.toggle('active', (key === 'intact' && nVal === '1') || (key === 'perse' && nVal === '9') || (key === 'perse36' && nVal === '36'));
+      const on = (key === 'intact' && nVal === '1') ||
+        (key === 'perse' && nVal === '9') || (key === 'perse36' && nVal === '36');
+      c.classList.toggle('active', on);
+      c.setAttribute('aria-pressed', String(on));
     });
     if (replayBtn) {
       replayBtn.textContent = playing
